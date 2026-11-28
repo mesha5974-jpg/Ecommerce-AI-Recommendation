@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Wishlist{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">Saved for later</span>
+    <h1>Your Wishlist</h1>
+    <p>{% if user.is_authenticated %}Saved to your account and available on every device.{% else %}<a href="{% url 'accounts:login' %}" style="text-decoration:underline">Sign in</a> to keep your wishlist across devices.{% endif %}</p>
+  </div>
+</section>
+<div class="container" style="padding-block:2.5rem 5rem" data-wishlist-page>
+  {% if products %}
+    <div class="grid-products cols-4">
+      {% for product in products %}{% include "partials/_product_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+      <h2>Nothing saved yet</h2>
+      <p>Tap the heart on any piece to keep it here for later.</p>
+      <a class="btn btn-primary" href="{% url 'store:shop' %}">Discover the collection</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
