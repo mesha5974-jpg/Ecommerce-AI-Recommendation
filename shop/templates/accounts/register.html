@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Create Account{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<div class="container"><div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Create your account</h1>
+    <p class="sub">Track orders, save favourites and check out faster.</p>
+    <form method="post" action="{% url 'accounts:register' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% include "partials/_form_errors.html" %}
+      <div class="form-row two">
+        {% include "partials/_field.html" with field=form.first_name %}
+        {% include "partials/_field.html" with field=form.last_name %}
+      </div>
+      {% include "partials/_field.html" with field=form.email %}
+      {% include "partials/_field.html" with field=form.password1 %}
+      {% include "partials/_field.html" with field=form.password2 %}
+      <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+    </form>
+    <p class="auth-alt">Already a member? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+  </div>
+</div></div>
+{% endblock %}

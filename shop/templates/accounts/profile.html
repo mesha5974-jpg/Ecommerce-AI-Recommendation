@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load store_extras %}
+{% block title %}My Account{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">My account</span>
+    <h1>Hello, {{ user.first_name|default:user.username }}</h1>
+    <p>Member since {{ user.date_joined|date:"F Y" }}.</p>
+  </div>
+</section>
+
+<div class="container account-grid">
+  <section class="panel" aria-labelledby="prof-title">
+    <h2 id="prof-title">Profile details</h2>
+    <form method="post" action="{% url 'accounts:profile' %}">
+      {% csrf_token %}
+      {% include "partials/_form_errors.html" %}
+      <div class="form-row two">
+        {% include "partials/_field.html" with field=form.first_name %}
+        {% include "partials/_field.html" with field=form.last_name %}
+      </div>
+      {% include "partials/_field.html" with field=form.email %}
+      <button class="btn btn-dark" type="submit">Save changes</button>
+    </form>
+  </section>
+
+  <div>
+    <section class="panel" aria-labelledby="ord-title">
+      <h2 id="ord-title">Recent orders</h2>
+      {% for order in recent_orders %}
+      <a class="order-card" href="{{ order.get_absolute_url }}" style="display:grid">
+        <div><h3>{{ order.order_number }}</h3><p>{{ order.created_at|date:"j M Y" }} &middot; {{ order.total|money }}</p></div>
+        <span class="pill pill-{{ order.status }}">{{ order.get_status_display }}</span>
+      </a>
+      {% empty %}
+      <p class="text-muted">You haven&rsquo;t placed an order yet.</p>
+      {% endfor %}
+      <p style="margin:1.2rem 0 0"><a class="link-arrow" href="{% url 'orders:list' %}">All orders <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+    </section>
+
+    <section class="panel">
+      <h2>Quick links</h2>
+      <p><a class="link-arrow" href="{% url 'store:wishlist' %}">Wishlist ({{ wishlist_count }}) <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+      <form method="post" action="{% url 'accounts:logout' %}" data-no-loading>
+        {% csrf_token %}
+        <button class="btn btn-outline" type="submit">Sign out</button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}
