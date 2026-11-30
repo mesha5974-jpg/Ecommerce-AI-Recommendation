@@ -1,5 +1,5 @@
 from decimal import Decimal, InvalidOperation
-
+from recommender.tracking import record_view
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.views import redirect_to_login
@@ -167,6 +167,8 @@ def product_detail(request, slug):
     product = get_object_or_404(
         Product.objects.select_related("category", "brand").prefetch_related("images"), slug=slug
     )
+
+    record_view(request, product)    
     related = (
         _cards(Product.objects.filter(category=product.category).exclude(pk=product.pk))
         .order_by("-rating_avg", "-sales_count")[:4]

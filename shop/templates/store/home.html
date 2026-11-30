@@ -1,6 +1,5 @@
 {% extends "base.html" %}
-{% load static store_extras %}
-{% block content %}
+{% load static store_extras recommender_tags %}{% block content %}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-media"><img src="{{ MEDIA_URL }}site/hero.jpg" alt="" fetchpriority="high"></div>
   <div class="container hero-inner">
@@ -42,7 +41,7 @@
     </div>
   </div>
 </section>
-
+{% personal_recommendations %}
 <section class="promo" aria-labelledby="promo-title">
   <img src="{{ MEDIA_URL }}site/promo.jpg" alt="" loading="lazy">
   <div class="container"><div class="promo-inner">

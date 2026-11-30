@@ -1,0 +1,10 @@
+{% if products %}
+<section class="section" aria-label="{{ title }}">
+  <div class="container">
+    <div class="section-head"><div><span class="eyebrow">{{ eyebrow }}</span><h2>{{ title }}</h2></div></div>
+    <div class="grid-products cols-4">
+      {% for product in products %}{% include "partials/_product_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
