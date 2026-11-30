@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load store_extras %}
+{% block title %}Terms &amp; Conditions{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<section class="page-head"><div class="container"><span class="eyebrow">Legal</span><h1>Terms &amp; Conditions</h1></div></section>
+<div class="container container-narrow prose">
+  <p class="updated">Last updated: {% now "j F Y" %}</p>
+  <p>By using this website and placing an order, you agree to the following terms.</p>
+
+  <h2>Orders and pricing</h2>
+  <p>All prices are shown in US dollars. An order is accepted when we send a confirmation email. We may cancel an order if an item is unavailable or a pricing error has occurred, in which case you will be notified and refunded in full.</p>
+
+  <h2>Payment</h2>
+  <p>We accept Cash on Delivery and Bank Transfer. Bank-transfer orders are dispatched once payment has been received and confirmed.</p>
+
+  <h2>Shipping</h2>
+  <p>Orders ship within one to two business days. Shipping is complimentary over {{ FREE_SHIPPING_THRESHOLD|money }}; otherwise a flat fee applies. Delivery times are estimates and not guaranteed.</p>
+
+  <h2>Returns and cancellations</h2>
+  <p>Unworn items in original packaging may be returned within 14 days of delivery. Pending orders can be cancelled from your order page; confirmed or shipped orders must be cancelled through our concierge team.</p>
+
+  <h2>Warranty</h2>
+  <p>Watches include a two-year warranty covering movement and manufacturing defects. Damage from misuse, accidents or unauthorised repair is not covered.</p>
+
+  <h2>Accounts</h2>
+  <p>You are responsible for keeping your password confidential and for activity under your account.</p>
+
+  <h2>Reviews</h2>
+  <p>Reviews must be honest and relate to the product. We may remove content that is abusive or unrelated.</p>
+
+  <h2>Contact</h2>
+  <p>For questions about these terms, please <a href="{% url 'store:contact' %}" style="text-decoration:underline">contact us</a>.</p>
+</div>
+{% endblock %}

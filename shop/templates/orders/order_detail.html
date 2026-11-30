@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load store_extras %}
+{% block title %}Order {{ order.order_number }}{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<div class="container container-narrow">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+    <li><a href="{% url 'accounts:profile' %}">Account</a></li>
+    <li><a href="{% url 'orders:list' %}">Orders</a></li>
+    <li aria-current="page">{{ order.order_number }}</li>
+  </ol></nav>
+
+  <div class="section-head" style="margin-top:2rem">
+    <div><span class="eyebrow">Placed {{ order.created_at|date:"j M Y" }}</span><h1 style="margin:0">{{ order.order_number }}</h1></div>
+    <span class="pill pill-{{ order.status }}">{{ order.get_status_display }}</span>
+  </div>
+
+  <section class="panel">
+    <h2>Items</h2>
+    {% for item in order.items.all %}
+    <div class="summary-line" style="grid-template-columns:{% if item.product and item.product.main_image %}56px {% endif %}1fr auto">
+      {% if item.product and item.product.main_image %}<img src="{{ item.product.main_image.url }}" alt="" width="56" height="56" loading="lazy">{% endif %}
+      <div>{% if item.product %}<a href="{{ item.product.get_absolute_url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}<small>Qty {{ item.quantity }}{% if item.size %} &middot; {{ item.size }}{% endif %}{% if item.color %} &middot; {{ item.color }}{% endif %}</small></div>
+      <span>{{ item.line_total|money }}</span>
+    </div>
+    {% endfor %}
+    <div class="sum-row" style="margin-top:1rem"><span>Subtotal</span><span>{{ order.subtotal|money }}</span></div>
+    <div class="sum-row"><span>Shipping</span><span>{% if order.shipping_cost %}{{ order.shipping_cost|money }}{% else %}Free{% endif %}</span></div>
+    <div class="sum-row total"><span>Total</span><span>{{ order.total|money }}</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Delivery &amp; payment</h2>
+    <p style="margin:0">{{ order.full_name }}<br>{{ order.address }}<br>{{ order.city }} {{ order.postal_code }}, {{ order.country }}<br>{{ order.phone }} &middot; {{ order.email }}</p>
+    <hr>
+    <p style="margin:0"><strong>{{ order.get_payment_method_display }}</strong></p>
+    {% if order.notes %}<p class="text-muted" style="margin:.6rem 0 0">Note: {{ order.notes }}</p>{% endif %}
+  </section>
+
+  {% if order.can_cancel %}
+  <form method="post" action="{% url 'orders:cancel' order.order_number %}" style="padding-bottom:4rem" onsubmit="return confirm('Cancel this order?');">
+    {% csrf_token %}
+    <button class="btn btn-outline" type="submit">Cancel order</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

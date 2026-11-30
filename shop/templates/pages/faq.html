@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}FAQ{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">Customer care</span>
+    <h1>Frequently Asked Questions</h1>
+  </div>
+</section>
+<div class="container container-narrow" style="padding-block:2rem 5rem">
+  <div class="accordion">
+    {% for question, answer in faqs %}
+    <details{% if forloop.first %} open{% endif %}>
+      <summary>{{ question }} <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+      <div class="acc-body"><p>{{ answer }}</p></div>
+    </details>
+    {% endfor %}
+  </div>
+  <p style="margin-top:2.5rem" class="text-muted">Still need help? <a href="{% url 'store:contact' %}" style="text-decoration:underline">Contact our concierge team</a>.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load store_extras %}
+{% block title %}Shopping Cart{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">Your selection</span>
+    <h1>Shopping Cart</h1>
+  </div>
+</section>
+
+<div class="container">
+{% if items %}
+  <div class="cart-layout">
+    <section aria-label="Cart items">
+      {% if cart.amount_to_free_shipping %}
+      <div class="free-ship" style="margin-bottom:1rem">Add <strong>{{ cart.amount_to_free_shipping|money }}</strong> more for complimentary shipping.</div>
+      {% endif %}
+      {% for item in items %}
+      {% with p=item.product %}
+      <article class="cart-item">
+        <a href="{{ p.get_absolute_url }}">{% if p.main_image %}<img src="{{ p.main_image.url }}" alt="{{ p.name }}" width="120" height="120" loading="lazy">{% endif %}</a>
+        <div>
+          <h3><a href="{{ p.get_absolute_url }}">{{ p.name }}</a></h3>
+          <p class="meta">{{ p.brand.name }}{% if item.size %} &middot; Size {{ item.size }}{% endif %}{% if item.color %} &middot; {{ item.color }}{% endif %} &middot; {{ item.unit_price|money }} each</p>
+          <form method="post" action="{% url 'orders:cart_update' %}" data-autosubmit data-no-loading>
+            {% csrf_token %}
+            <input type="hidden" name="key" value="{{ item.key }}">
+            <div class="qty sm">
+              <button type="button" data-step="-1" aria-label="Decrease quantity"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.max }}" inputmode="numeric" aria-label="Quantity for {{ p.name }}">
+              <button type="button" data-step="1" aria-label="Increase quantity"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </form>
+        </div>
+        <div class="line-end">
+          <span class="line-price">{{ item.line_total|money }}</span>
+          <form method="post" action="{% url 'orders:cart_remove' %}" data-no-loading>
+            {% csrf_token %}
+            <input type="hidden" name="key" value="{{ item.key }}">
+            <button class="line-remove" type="submit" aria-label="Remove {{ p.name }} from cart">Remove</button>
+          </form>
+        </div>
+      </article>
+      {% endwith %}
+      {% endfor %}
+      <p style="margin-top:1.5rem"><a class="link-arrow" href="{% url 'store:shop' %}">Continue shopping <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></p>
+    </section>
+
+    <aside class="summary" aria-label="Order summary">
+      <h2>Order Summary</h2>
+      <div class="sum-row"><span>Subtotal</span><span>{{ cart.subtotal|money }}</span></div>
+      <div class="sum-row"><span>Shipping</span><span>{% if cart.shipping %}{{ cart.shipping|money }}{% else %}Free{% endif %}</span></div>
+      <div class="sum-row total"><span>Total</span><span>{{ cart.total|money }}</span></div>
+      <a class="btn btn-primary btn-block" href="{% url 'orders:checkout' %}">Proceed to Checkout</a>
+      <p class="field-help" style="margin-top:1rem;text-align:center">Cash on Delivery &amp; Bank Transfer accepted.</p>
+    </aside>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+    <h2>Your cart is empty</h2>
+    <p>Discover pieces made to be kept.</p>
+    <a class="btn btn-primary" href="{% url 'store:shop' %}">Start shopping</a>
+  </div>
+{% endif %}
+</div>
+{% endblock %}

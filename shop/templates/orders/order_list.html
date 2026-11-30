@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load store_extras %}
+{% block title %}Order History{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">My account</span>
+    <h1>Order History</h1>
+  </div>
+</section>
+<div class="container container-narrow" style="padding-block:2rem 5rem">
+  {% for order in orders %}
+  <a class="order-card" href="{{ order.get_absolute_url }}" style="display:grid">
+    <div>
+      <h3>{{ order.order_number }}</h3>
+      <p>{{ order.created_at|date:"j M Y" }} &middot; {{ order.items.all|length }} item{{ order.items.all|length|pluralize }} &middot; {{ order.total|money }}</p>
+    </div>
+    <span class="pill pill-{{ order.status }}">{{ order.get_status_display }}</span>
+  </a>
+  {% empty %}
+  <div class="empty-state">
+    <svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>
+    <h2>No orders yet</h2>
+    <p>When you place an order it will appear here.</p>
+    <a class="btn btn-primary" href="{% url 'store:shop' %}">Start shopping</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

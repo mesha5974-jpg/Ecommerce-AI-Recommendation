@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Our Story{% endblock %}
+{% block meta_description %}Aurelia is a house of watches, fashion and accessories built on craftsmanship, restraint and service.{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+  <div class="container">
+    <span class="eyebrow">Our story</span>
+    <h1>Crafted for a life well lived</h1>
+    <p>Aurelia began with a simple belief: the objects you carry every day should be beautiful, built to last, and bought without compromise.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container-narrow prose" style="padding-block:0">
+    <h2 style="margin-top:0">A house of considered pieces</h2>
+    <p>We curate timepieces, tailoring, leather goods, eyewear and jewellery from ateliers that share our obsession with detail. Every piece is inspected before it leaves our hands, and every order is packed as though it were a gift.</p>
+    <p>We keep our collection deliberately small. It lets us know each piece intimately, stand behind it with a two-year warranty on watches, and offer the kind of attentive service you would expect from a boutique.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head center"><span class="eyebrow">What guides us</span><h2>Our Principles</h2></div>
+    <div class="values">
+      <div class="value" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg><h3>Craftsmanship</h3><p class="text-muted">Materials and finishing chosen for how they age, not just how they photograph.</p></div>
+      <div class="value" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h3>Authenticity</h3><p class="text-muted">Every item is sourced directly and guaranteed genuine, with warranty on timepieces.</p></div>
+      <div class="value" data-reveal><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><h3>Service</h3><p class="text-muted">Swift dispatch, considered packaging and a concierge team that answers within a day.</p></div>
+    </div>
+    <p style="text-align:center;margin:3rem 0 0"><a class="btn btn-primary" href="{% url 'store:shop' %}">Explore the collection</a></p>
+  </div>
+</section>
+{% endblock %}

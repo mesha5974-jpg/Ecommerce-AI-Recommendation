@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load store_extras %}
+{% block title %}Order {{ order.order_number }} confirmed{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<div class="container container-narrow">
+  <section class="success-hero">
+    <div class="tick"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+    <span class="eyebrow">Order confirmed</span>
+    <h1>Thank you, {{ order.full_name|truncatewords:1 }}.</h1>
+    <p class="text-muted">Your order <strong>{{ order.order_number }}</strong> has been received. A confirmation has been sent to {{ order.email }}.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Order details</h2>
+    {% for item in order.items.all %}
+    <div class="summary-line" style="grid-template-columns:1fr auto">
+      <div>{{ item.quantity }} &times; {{ item.name }}<small>{% if item.size %}Size {{ item.size }}{% endif %}{% if item.size and item.color %} &middot; {% endif %}{{ item.color }}</small></div>
+      <span>{{ item.line_total|money }}</span>
+    </div>
+    {% endfor %}
+    <div class="sum-row" style="margin-top:1rem"><span>Subtotal</span><span>{{ order.subtotal|money }}</span></div>
+    <div class="sum-row"><span>Shipping</span><span>{% if order.shipping_cost %}{{ order.shipping_cost|money }}{% else %}Free{% endif %}</span></div>
+    <div class="sum-row total"><span>Total</span><span>{{ order.total|money }}</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Delivery &amp; payment</h2>
+    <p style="margin:0">{{ order.full_name }}<br>{{ order.address }}<br>{{ order.city }} {{ order.postal_code }}, {{ order.country }}<br>{{ order.phone }}</p>
+    <hr>
+    <p style="margin:0"><strong>{{ order.get_payment_method_display }}</strong>{% if order.payment_method == "bank" %}<br><span class="text-muted">{{ bank_note }}</span>{% endif %}</p>
+  </section>
+
+  <p style="text-align:center;padding-bottom:4rem">
+    <a class="btn btn-primary" href="{% url 'store:shop' %}">Continue shopping</a>
+    {% if user.is_authenticated %}<a class="btn btn-outline" href="{% url 'orders:list' %}">Order history</a>{% endif %}
+  </p>
+</div>
+{% endblock %}

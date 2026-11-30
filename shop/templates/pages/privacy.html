@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block body_class %}theme-light{% endblock %}
+
+{% block content %}
+<section class="page-head"><div class="container"><span class="eyebrow">Legal</span><h1>Privacy Policy</h1></div></section>
+<div class="container container-narrow prose">
+  <p class="updated">Last updated: {% now "j F Y" %}</p>
+  <p>This policy explains what personal information {{ STORE_NAME }} collects, why we collect it, and the choices you have.</p>
+
+  <h2>Information we collect</h2>
+  <ul>
+    <li><strong>Account details:</strong> your name, email address and password (stored only as a salted hash).</li>
+    <li><strong>Order details:</strong> delivery address, phone number and the items you purchase.</li>
+    <li><strong>Messages and newsletter:</strong> what you send through our contact form and the email address you subscribe with.</li>
+    <li><strong>Technical data:</strong> a session cookie that keeps your cart and wishlist between visits.</li>
+  </ul>
+
+  <h2>How we use it</h2>
+  <p>We use your information to process and deliver orders, send order confirmations, respond to enquiries, and, if you opt in, send our newsletter. We do not sell your personal data.</p>
+
+  <h2>Cookies</h2>
+  <p>We use only essential cookies: a session cookie to remember your cart and sign-in, and a security cookie to protect forms against forgery. We do not use advertising cookies.</p>
+
+  <h2>Sharing</h2>
+  <p>We share delivery details with couriers solely to fulfil your order. We may disclose information if required by law.</p>
+
+  <h2>Retention and your rights</h2>
+  <p>We keep order records as long as needed for accounting and warranty purposes. You may request access to, correction of, or deletion of your personal data at any time by <a href="{% url 'store:contact' %}" style="text-decoration:underline">contacting us</a>. You can unsubscribe from the newsletter whenever you wish.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy? Email <a href="mailto:concierge@aurelia.example" style="text-decoration:underline">concierge@aurelia.example</a>.</p>
+</div>
+{% endblock %}
