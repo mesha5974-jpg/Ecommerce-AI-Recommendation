@@ -122,7 +122,7 @@ class Recommender:
         self.ids = [p.pk for p in self.products]
         self.pos = {pid: i for i, pid in enumerate(self.ids)}
         self.n = len(self.ids)
-        self.in_stock = np.array([p.stock > 0 for p in self.products])
+        self.in_stock = np.array([p.stock > 0 for p in self.products], dtype=bool)  # dtype matters when the shop is empty
         self.interactions = load_interactions() if interactions is None else interactions
         self.content = self._build_content()
         self.collab = self._build_collaborative()
@@ -186,6 +186,8 @@ class Recommender:
 
     # -- hybrid ---------------------------------------------------------------
     def hybrid(self, alpha=None):
+        if self.n == 0:  # empty catalogue: nothing to blend
+            return self.content
         alpha = self.alpha if alpha is None else alpha
         key = round(alpha, 4)
         if key not in self._hybrid_cache:
