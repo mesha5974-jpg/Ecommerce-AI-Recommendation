@@ -1,5 +1,25 @@
+# Virtual environment
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+
+# Allow example configuration template
+!.env.example
+
+# Python
 __pycache__/
 *.py[cod]
+
+# Django
 db.sqlite3
-.env
-venv/
+staticfiles/
+
+# User uploads
+media/
+
+# IDE
+.vscode/
+.idea/
