@@ -22,20 +22,22 @@ if not SECRET_KEY:
             "DJANGO_SECRET_KEY must be configured in production."
         )
 
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
         "DJANGO_ALLOWED_HOSTS",
-        "localhost,127.0.0.1,testserver",
-        "ecommerce-ai-recommendation.vercel.app",
+        "localhost,127.0.0.1,testserver"
     ).split(",")
     if host.strip()
 ]
 
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get(
-        "DJANGO_CSRF_TRUSTED_ORIGINS", ""
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        "https://ecommerce-ai-recommendation.vercel.app"
     ).split(",")
     if origin.strip()
 ]
@@ -111,9 +113,17 @@ USE_I18N = True
 USE_TZ = True
 
 # --- Static / media --------------------------------------------------------
-STATIC_URL = "static/"
-STATICFILES_DIRS = [BASE_DIR / "static"]
+
+STATIC_URL = "/static/"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
